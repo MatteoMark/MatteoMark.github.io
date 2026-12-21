@@ -80,7 +80,7 @@
       <h1>Privacy Policy</h1>
       <p class="meta">Tilt Blocks — Android (<code>com.luxebyte.tiltblocks</code>)</p>
       <p class="meta">Publisher: <strong>Matteo Lamarque</strong>, trading as <strong>Luxebyte Labs</strong> · <a href="mailto:dev@luxebytelabs.com">dev@luxebytelabs.com</a></p>
-      <p class="meta">Effective: <time datetime="2026-07-30">30 July 2026</time> · Last updated: <time datetime="2026-11-06">6 November 2026</time> (Sections 1, 9, 10 and 13: the contact email is dev@luxebytelabs.com)</p>
+      <p class="meta">Effective: <time datetime="2026-07-30">30 July 2026</time> · Last updated: <time datetime="2026-12-21">21 December 2026</time> (Sections 1, 3(d), 5, 6, 8, 9 and 11: we now keep our own copy of the usage statistics, for at most 60 days)</p>
     </header>
 
     <main id="main">
@@ -125,10 +125,11 @@
 
       <div class="callout">
         <p><strong>Important to understand up front:</strong> the Developer operates <strong>no
-        servers</strong> and runs <strong>no backend</strong> of its own, with one small exception:
-        the invite counter described in Section 3(f), which is stored in Google Cloud Firestore, in
-        our own Firebase project, with Google as our processor. It holds random codes, numbers up to
-        10 and times, and nothing else. We do <strong>not</strong>
+        servers</strong> and runs <strong>no backend</strong> of its own, with two small exceptions, both
+        kept in our own Google Cloud project with Google as our processor. One is the invite counter
+        described in Section 3(f), which holds random codes, numbers up to 10 and times, and nothing
+        else. The other is a copy of the usage statistics described in Section 3(d), kept for at most
+        60 days. We do <strong>not</strong>
         receive, store, or have access to the advertising data described in Section 3(b). That data
         is collected and processed by <strong>Google</strong> (our advertising provider) and its
         partners. We are the controller only in the sense that we chose to integrate advertising
@@ -774,6 +775,13 @@
       <p><strong>The provider.</strong> Google Analytics for Firebase (GA4), supplied by Google. The
       data is encrypted in transit by Google’s own TLS. Retention is described in Section 8, and the
       countries it may reach in Section 6.</p>
+      <p><strong>Our copy.</strong> Once a day, Google Analytics copies these statistics into a
+      database of ours in Google BigQuery, a Google Cloud service. The copy holds the same facts as
+      this Section describes, including the random identifier of the installation and the facts
+      Google’s SDK adds by itself, one row per event with the time Google recorded it. We use it to
+      see in which order things happen, for example whether people stop during the tutorial or after
+      it. We do not use it to find out who anyone is, we do not combine it with other data about a
+      person, and the game cannot read it.</p>
 
       <h3>3(e). What the App does NOT do</h3>
       <p>For the avoidance of doubt, the App contains <strong>no</strong> crash-reporting SDK,
@@ -1050,6 +1058,9 @@
         Addendum
         (<a href="https://firebase.google.com/terms">https://firebase.google.com/terms</a>), under
         which Google processes this data on our instructions.</li>
+        <li><strong>Google Ireland Limited / Google LLC</strong> also as <strong>our
+        processor</strong> for <strong>Google BigQuery</strong>, which holds our copy of the usage
+        statistics (Section 3(d)), under the same Google Cloud terms and Addendum.</li>
         <li><strong>Google Play</strong> (Google Ireland Limited / Google LLC), for the
         <strong>integrity check</strong> described in Section 3(f). Google Play makes that check
         under the Google Play Terms of Service and on its own account, <strong>not as our
@@ -1071,10 +1082,10 @@
       Section 9.</p>
 
       <h2 id="en-6">6. International data transfers</h2>
-      <p>The Developer stores one thing itself, the invite counter described in Section 3(f), and it
-      is kept in Google Cloud Firestore in Google’s <strong>European Union multi-region</strong>
-      (eur3); we do not move it anywhere else. Apart from that counter, the Developer neither
-      receives nor stores any of this data, and so transfers none of it. That is not the same as
+      <p>The Developer stores two things itself: the invite counter described in Section 3(f), kept
+      in Google Cloud Firestore in Google’s <strong>European Union multi-region</strong> (eur3), and
+      our copy of the usage statistics described in Section 3(d), kept in Google BigQuery in Google’s
+      <strong>European Union multi-region</strong> (EU). Apart from these two, the Developer neither receives nor stores any of this data, and so transfers none of it. That is not the same as
       saying nothing leaves your device: the App is designed to cause requests to the recipients
       named in Section 5, and those recipients may process what they receive outside Switzerland,
       the EEA and the UK.</p>
@@ -1187,8 +1198,11 @@
         <strong>Google</strong> for <strong>2 months</strong> — the shortest period Google offers,
         and the value a new property carries by default. It is a setting in the Google Analytics
         console, applied to the whole property, and if we ever lengthen it this policy will say so
-        before we do. The random app-instance identifier is discarded when you turn the switch off,
-        when you clear the App’s data, or when you uninstall.</li>
+        before we do. <strong>Our copy</strong> in Google BigQuery is deleted day by day: each day’s
+        rows go after at most <strong>60 days</strong>. We may keep totals made from it, such as how
+        many people finished the tutorial, which are about no single installation. The random app-instance identifier is discarded when you turn the switch off,
+        when you clear the App’s data, or when you uninstall; what was already sent goes with the
+        periods above.</li>
         <li><strong>The invite counter (Section 3(f)):</strong> each entry is kept while the Invite a
         friend feature exists, and the whole counter is deleted when the feature ends. An entry is
         deleted earlier when you ask and send us its code (Section 9). There is <strong>no automatic
@@ -1224,6 +1238,12 @@
         an entry for you without it, and we keep no other information to identify you
         (Art. 11 GDPR). If you cannot give the code, write anyway and we will explain what we can and
         cannot do.</li>
+        <li>For <strong>our copy of the usage statistics</strong> (Section 3(d)), we are the
+        controller and we act ourselves. Write to
+        <a href="mailto:dev@luxebytelabs.com"><strong>dev@luxebytelabs.com</strong></a>. The
+        copy names an installation only by a random identifier that the App does not show, so in most
+        cases we cannot tell which rows are yours (Art. 11 GDPR). Every row is deleted after at most 60
+        days in any case.</li>
       </ul>
       <p>You also have the right to <strong>lodge a complaint with a supervisory authority</strong>
       in your country of residence, place of work, or place of the alleged infringement.</p>
@@ -1239,8 +1259,8 @@
         <li>to withdraw your consent at any time from <strong>Main menu → Settings → Ad and privacy
         settings</strong> in the App.</li>
       </ul>
-      <p>Apart from the invite counter, which we handle ourselves as described above when you send
-      us its code, we hold none of this data on any server, so for most requests we will tell you
+      <p>Apart from the invite counter and our copy of the usage statistics, which we handle
+      ourselves as described above, we hold none of this data on any server, so for most requests we will tell you
       that, and help you take the request to Google, which holds it. Write to
       <a href="mailto:dev@luxebytelabs.com"><strong>dev@luxebytelabs.com</strong></a>.</p>
       <p>You can also report a concern to the Swiss <strong>Federal Data Protection and Information
@@ -1287,8 +1307,9 @@
 
       <h2 id="en-11">11. Security</h2>
       <p>The App stores its data using Android’s standard app-private storage, which the operating
-      system isolates from other apps. We hold no servers and no accounts. Our one database is the
-      invite counter in Section 3(f), in Google Cloud Firestore, which Google encrypts in transit
+      system isolates from other apps. We hold no servers and no accounts. We have two databases. Our copy
+      of the usage statistics is in Google BigQuery, which Google encrypts in transit and at rest, and
+      only we can open it. The other is the invite counter in Section 3(f), in Google Cloud Firestore, which Google encrypts in transit
       and at rest. Its rules let a request read an entry only by its exact code, never list the
       entries, only add one to a count, up to 10, and never delete. It holds random codes, numbers
       and times, so a breach of it would expose nothing that names anyone.</p>
